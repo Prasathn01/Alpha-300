@@ -1,0 +1,17 @@
+class Solution:
+    def findDisappearedNumbers(self, nums: list[int]) -> list[int]:
+        n = len(nums)
+
+        for i in range(n):
+            v = abs(nums[i])     
+            index = v - 1
+            if nums[index] > 0:
+                nums[index] = -nums[index]
+
+        final_list = []
+        for i in range(n):
+            if nums[i] > 0:
+                final_list.append(i + 1)
+
+        return final_list
+        
