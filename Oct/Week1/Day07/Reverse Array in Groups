@@ -1,0 +1,22 @@
+class Solution:
+
+    def reverseInGroups(self, arr, k):
+        
+        """code here"""
+        
+        n = len(arr)
+        
+
+        def reverse(arr, start, end):
+            l, r = start, end
+            while l < r:
+                arr[l], arr[r] = arr[r], arr[l]
+                l += 1
+                r -= 1
+
+        for i in range(0, n, k):
+            reverse(arr, i, min(i + k - 1, n - 1))
+
+        
+
+        
