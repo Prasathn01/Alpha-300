@@ -1,0 +1,21 @@
+class Solution:
+    def findMaxAverage(self, nums: list[int], k: int) -> float:
+        n = len(nums)
+        l = 0 
+        r = k + l - 1
+        initial_sum = 0 
+        for i in range(l, r+1):
+                initial_sum += nums[i]
+        greatest_avg = initial_sum/k
+        
+        while r < n -1 : 
+            initial_sum = initial_sum - nums[l] + nums[r + 1]
+            l += 1
+            r += 1
+            initial_avg = initial_sum / k
+            if initial_avg > greatest_avg:
+                greatest_avg = initial_avg
+        return greatest_avg
+
+
+
