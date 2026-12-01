@@ -1,0 +1,19 @@
+class Solution:
+    def maxSubarraySum(self, arr, k):
+        # code here 
+        n = len(arr)
+        l = 0 
+        r = k + l - 1
+        initial_sum = 0 
+        for i in range(l, r +1):
+            initial_sum += arr[i]
+        greatest_sum = initial_sum
+        
+        while r < n - 1:
+            initial_sum = initial_sum - arr[l] + arr[r+1]
+            l += 1
+            r += 1
+            if initial_sum > greatest_sum:
+                greatest_sum = initial_sum
+        return greatest_sum
+            
