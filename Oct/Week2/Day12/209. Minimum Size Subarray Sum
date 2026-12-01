@@ -1,0 +1,17 @@
+class Solution:
+    def minSubArrayLen(self, target: int, nums: list[int]) -> int:
+        n = len(nums)
+        l = 0
+        running_sum = 0
+        most_min_length = float("inf")
+        for r in range(n):
+            running_sum += nums[r]
+            while running_sum >= target:
+                min_length = r - l + 1
+                most_min_length = min(most_min_length, min_length)
+                running_sum -= nums[l]
+                l += 1 
+        if most_min_length < float("inf"):
+            return most_min_length
+        else:
+            return 0
