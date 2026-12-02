@@ -1,0 +1,14 @@
+def reversePrint(llist):
+    prev = None
+
+    while llist is not None:
+        temp = llist.next
+        llist.next = prev
+        prev = llist
+        llist = temp
+
+    curr = prev
+
+    while curr is not None:
+        print(curr.data)
+        curr = curr.next
