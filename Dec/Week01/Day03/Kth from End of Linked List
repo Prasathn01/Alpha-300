@@ -1,0 +1,14 @@
+class Solution:
+    def getKthFromLast(self, head, k):
+        # code here
+        slow = head
+        fast = head
+        for i in range(k):
+            if fast is None:
+                return -1
+            fast = fast.next
+        while fast is not None:
+            fast = fast.next
+            slow = slow.next
+            
+        return slow.data
