@@ -1,0 +1,19 @@
+class Solution:
+    def isHappy(self, n: int) -> bool:
+        def squared_sum(n):
+            total = 0
+            while n > 0:
+                digit = n % 10
+                total += digit ** 2
+                n = n // 10
+            return total
+
+        slow = n
+        fast = n
+
+        while True:
+            slow = squared_sum(slow)
+            fast = squared_sum(squared_sum(fast))
+            if slow == fast:
+                break
+        return slow == 1
