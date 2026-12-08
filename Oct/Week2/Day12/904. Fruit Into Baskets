@@ -1,0 +1,23 @@
+class Solution:
+    def totalFruit(self, fruits: list[int]) -> int:
+        highest = 0 
+        n = len(fruits)
+        freq = {}
+        left = 0 
+        for right in range(n):
+            fruit = fruits[right]
+            freq[fruit] = freq.get(fruit, 0) + 1
+
+            while len(freq) > 2:
+                outgoing = fruits[left]
+                freq[outgoing] -= 1
+                left += 1
+                if freq[outgoing] == 0:
+                    del freq[outgoing]
+            highest = max(highest, right - left + 1)
+        return highest
+                
+
+
+
+        
