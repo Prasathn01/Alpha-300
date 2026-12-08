@@ -1,0 +1,16 @@
+def insertAtTail(head: Node, k: int) -> Node:
+    # Write your code here
+    new = Node(k)
+
+    if head is None:
+        return new
+
+    curr = head
+
+    while curr.next is not None:
+        curr = curr.next
+
+    curr.next = new
+    new.prev = curr
+
+    return head
