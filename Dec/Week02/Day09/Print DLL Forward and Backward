@@ -1,0 +1,11 @@
+def print_both(head, tail):
+ 
+    curr = head
+    while curr is not None:
+        print(curr.val)
+        curr = curr.next    
+    
+    curr = tail    
+    while curr is not None:
+        print(curr.val)
+        curr = curr.prev
