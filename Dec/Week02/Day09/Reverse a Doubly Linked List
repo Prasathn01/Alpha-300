@@ -1,0 +1,14 @@
+def reverse(head, tail):
+    curr = head
+    new_head = None
+
+    while curr is not None:
+        temp = curr.next
+
+        curr.next = curr.prev
+        curr.prev = temp
+
+        new_head = curr
+        curr = temp
+
+    return new_head, head
