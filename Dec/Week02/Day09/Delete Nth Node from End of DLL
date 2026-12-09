@@ -1,0 +1,18 @@
+def delete_nth_from_end(head, tail, n):
+    curr = tail
+    for i in range(n-1):
+        curr = curr.prev
+    if curr.next is not None:
+        curr.next.prev = curr.prev
+    else:
+        tail = curr.prev
+     
+    if curr.prev is not None:
+        curr.prev.next = curr.next
+    else:
+        head = curr.next
+        
+    return head, tail
+
+        
+    
