@@ -1,0 +1,35 @@
+def insert_at_position(head, tail, index, val):
+
+    if index < 0:
+        return head, tail
+
+    curr = head
+
+    for i in range(index):
+        if curr is None:
+            return head, tail
+        curr = curr.next
+
+    new = Node(val)
+
+    if head is None:
+        head = new
+        tail = new
+
+    elif index == 0:
+        new.next = head
+        head.prev = new
+        head = new
+
+    elif curr is None:
+        new.prev = tail
+        tail.next = new
+        tail = new
+
+    else:
+        new.prev = curr.prev
+        new.next = curr
+        curr.prev.next = new
+        curr.prev = new
+
+    return head, tail
