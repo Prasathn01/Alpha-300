@@ -1,0 +1,25 @@
+def delete_at_position(head, tail, index):
+    if index < 0:
+        return head, tail
+
+    curr = head
+
+    for i in range(index):
+        if curr is None:
+            return head, tail
+        curr = curr.next
+
+    if curr is None:
+        return head, tail
+
+    if curr.prev is not None:
+        curr.prev.next = curr.next
+    else:
+        head = curr.next
+
+    if curr.next is not None:
+        curr.next.prev = curr.prev
+    else:
+        tail = curr.prev
+
+    return head, tail
