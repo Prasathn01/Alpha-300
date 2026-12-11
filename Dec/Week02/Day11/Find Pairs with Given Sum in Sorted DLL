@@ -1,0 +1,24 @@
+def find_pairs(head, tail, target):
+    result = []
+
+    if head is None:
+        return result
+
+    l = head
+    r = tail
+
+    while l != r and l != r.next:
+        total = l.val + r.val
+
+        if total == target:
+            result.append([l.val, r.val])
+            l = l.next
+            r = r.prev
+
+        elif total < target:
+            l = l.next
+
+        else:
+            r = r.prev
+
+    return result
