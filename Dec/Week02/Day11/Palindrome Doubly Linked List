@@ -1,0 +1,15 @@
+def is_palindrome(head, tail):
+    if head is None:
+        return True
+
+    l = head
+    r = tail
+
+    while l != r and l != r.next:
+        if l.val != r.val:
+            return False
+
+        l = l.next
+        r = r.prev
+
+    return True
